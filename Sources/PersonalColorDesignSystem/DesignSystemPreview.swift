@@ -322,68 +322,266 @@ private struct ThemeSwitcherPreview: View {
 }
 
 private struct AllComponentsPreviewWrapper: View {
+    // Text input
     @State private var searchText = ""
+    @State private var passwordText = ""
+    @State private var formText = ""
+
+    // Selection
     @State private var selectedOption: String? = nil
+    @State private var checkboxState: PCheckboxState = .unchecked
+    @State private var toggleOn = false
+    @State private var segmentIndex = 0
+    @State private var chipSelected = false
+    @State private var currentPage = 1
+
+    // Modals & overlays
     @State private var showModal = false
+    @State private var showBottomSheet = false
+    @State private var showActionSheet = false
+    @State private var showLoading = false
+
+    // Progress
+    @State private var progress: CGFloat = 0.65
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 32) {
+        ZStack {
+            PGradientBackground()
 
-                // TextField
-                PreviewSectionHeader("PTextField")
-                PTextField(placeholder: "검색어 입력", text: $searchText,
-                           leadingIcon: "magnifyingglass", trailingIcon: "xmark.circle.fill")
+            ScrollView {
+                VStack(alignment: .leading, spacing: 28) {
 
-                // CommonButton
-                PreviewSectionHeader("CommonButton")
-                VStack(spacing: 10) {
-                    HStack(spacing: 8) {
-                        CommonButton(title: "Filled", style: .filled, action: {})
-                        CommonButton(title: "Outlined", style: .outlined, action: {})
-                        CommonButton(title: "Ghost", style: .ghost, action: {})
+                    // ── Buttons ──────────────────────────────
+                    PreviewSectionHeader("CommonButton")
+                    VStack(spacing: 10) {
+                        HStack(spacing: 8) {
+                            CommonButton(title: "Filled", style: .filled, action: {})
+                            CommonButton(title: "Outlined", style: .outlined, action: {})
+                            CommonButton(title: "Ghost", style: .ghost, action: {})
+                        }
+                        HStack(spacing: 8) {
+                            CommonButton(title: "Small", style: .filled, size: .small, action: {})
+                            CommonButton(title: "Small", style: .outlined, size: .small, action: {})
+                        }
                     }
-                    HStack(spacing: 8) {
-                        CommonButton(title: "Small", style: .filled, size: .small, action: {})
-                        CommonButton(title: "Small", style: .outlined, size: .small, action: {})
+
+                    PreviewSectionHeader("DangerButton")
+                    HStack(spacing: 10) {
+                        DangerButton(title: "회원 탈퇴", style: .outlined, action: {})
+                        DangerButton(title: "삭제", style: .filled, action: {})
                     }
+
+                    PreviewSectionHeader("BottomPlacedButton")
+                    VStack(spacing: 8) {
+                        BottomPlacedButton(title: "다음으로") {}
+                        BottomPlacedButton(title: "취소", isSecondary: true) {}
+                        BottomPlacedButton(title: "로딩 중...", isLoading: true) {}
+                    }
+
+                    PDivider()
+
+                    // ── Text Input ──────────────────────────
+                    PreviewSectionHeader("PTextField")
+                    PTextField(placeholder: "검색어 입력", text: $searchText,
+                               leadingIcon: "magnifyingglass", trailingIcon: "xmark.circle.fill")
+
+                    PreviewSectionHeader("PSecureField")
+                    PSecureField(placeholder: "비밀번호 입력", text: $passwordText,
+                                 leadingIcon: "lock")
+
+                    PreviewSectionHeader("PFormField")
+                    PFormField(label: "이메일", state: .error, message: "올바른 이메일을 입력하세요") {
+                        PTextField(placeholder: "email@example.com", text: $formText)
+                    }
+
+                    PDivider()
+
+                    // ── Selection Controls ───────────────────
+                    PreviewSectionHeader("PCheckbox")
+                    PCheckbox("약관에 동의합니다", state: $checkboxState)
+
+                    PreviewSectionHeader("PToggle")
+                    PToggle("다크 모드", isOn: $toggleOn, icon: "moon.fill")
+
+                    PreviewSectionHeader("PSegmentedControl")
+                    PSegmentedControl(options: ["전체", "인기", "최신", "추천"], selected: $segmentIndex)
+
+                    PreviewSectionHeader("PDropdownButton")
+                    PDropdownButton(
+                        placeholder: "카테고리 선택",
+                        options: ["전체", "음악", "스포츠", "기술"],
+                        selectedOption: $selectedOption
+                    )
+
+                    PreviewSectionHeader("PChip")
+                    HStack(spacing: 8) {
+                        PChip("토글", icon: "star", isSelected: $chipSelected)
+                        PChip("삭제 가능", icon: "tag", onRemove: {})
+                        PChip("라벨", icon: "info.circle")
+                    }
+
+                    PDivider()
+
+                    // ── Navigation ──────────────────────────
+                    PreviewSectionHeader("PNavigationBar")
+                    PNavigationBar(title: "설정", onBack: {}) {
+                        Image(systemName: "gearshape")
+                            .foregroundStyle(Color.pTextSecondary)
+                    }
+
+                    PreviewSectionHeader("PTabBar")
+                    PTabBar(
+                        items: [
+                            PTabItem(icon: "house", title: "홈"),
+                            PTabItem(icon: "magnifyingglass", title: "탐색"),
+                            PTabItem(icon: "person", title: "프로필")
+                        ],
+                        selected: $segmentIndex
+                    )
+
+                    PreviewSectionHeader("PPageIndicator")
+                    PPageIndicator(total: 5, current: $currentPage, isInteractive: true)
+
+                    PDivider()
+
+                    // ── Layout ──────────────────────────────
+                    PreviewSectionHeader("GlassCard")
+                    GlassCard {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Card Title")
+                                .font(.pTitle(17)).foregroundStyle(Color.pTextPrimary)
+                            Text("글래스 모피즘 카드 컴포넌트입니다.")
+                                .font(.pBody(14)).foregroundStyle(Color.pTextSecondary)
+                        }
+                        .padding()
+                    }
+
+                    PreviewSectionHeader("PSectionHeader")
+                    PSectionHeader("인기 항목", actionTitle: "더보기", action: {})
+
+                    PreviewSectionHeader("PListRow")
+                    VStack(spacing: 0) {
+                        PListRow(icon: "bell.fill", iconColor: .pAccentPrimary,
+                                 title: "알림 설정", subtitle: "푸시 알림을 관리합니다", showChevron: true)
+                        PListRow(icon: "lock.fill", iconColor: .pSuccess,
+                                 title: "개인정보", showChevron: true)
+                        PListRow(icon: "paintbrush.fill", iconColor: .pWarning,
+                                 title: "테마") {
+                            Text("Winter")
+                                .font(.pCaption(12))
+                                .foregroundStyle(Color.pTextTertiary)
+                        }
+                    }
+
+                    PreviewSectionHeader("PDivider (with label)")
+                    PDivider(label: "또는")
+
+                    PDivider()
+
+                    // ── Data Display ────────────────────────
+                    PreviewSectionHeader("PAvatar")
+                    HStack(spacing: 12) {
+                        PAvatar(content: .initials("NH"), size: .sm)
+                        PAvatar(content: .initials("AB", background: .pAccentPrimary), size: .md)
+                        PAvatar(content: .icon("person.fill"), size: .lg, showBorder: true)
+                        PAvatar(content: .initials("XL"), size: .xl)
+                    }
+
+                    PreviewSectionHeader("PBadge")
+                    HStack(spacing: 16) {
+                        Image(systemName: "bell.fill")
+                            .font(.title2)
+                            .foregroundStyle(Color.pTextPrimary)
+                            .pBadge(count: 5)
+                        Image(systemName: "envelope.fill")
+                            .font(.title2)
+                            .foregroundStyle(Color.pTextPrimary)
+                            .pBadgeDot()
+                        PBadge(style: .label("NEW"), color: .pSuccess)
+                        PBadge(style: .count(99))
+                    }
+
+                    PDivider()
+
+                    // ── Feedback ─────────────────────────────
+                    PreviewSectionHeader("PBanner")
+                    VStack(spacing: 8) {
+                        PBanner(type: .success, message: "저장 완료!", isDismissible: false)
+                        PBanner(type: .warning, title: "주의", message: "저장 공간이 부족합니다")
+                        PBanner(type: .error, message: "네트워크 오류가 발생했습니다")
+                        PBanner(type: .info, message: "새 버전이 있습니다")
+                    }
+
+                    PreviewSectionHeader("PProgressBar")
+                    VStack(spacing: 12) {
+                        PProgressBar(progress: progress, showLabel: true)
+                        PProgressBar(isIndeterminate: true)
+                    }
+
+                    PreviewSectionHeader("PProgressRing")
+                    HStack(spacing: 20) {
+                        PProgressRing(progress: progress, size: 50, showLabel: true)
+                        PProgressRing(progress: 0.3, size: 50, showLabel: true, labelText: "30%")
+                        PProgressRing(progress: 1.0, size: 50, showLabel: true)
+                    }
+
+                    PreviewSectionHeader("PSkeletonLoader")
+                    VStack(spacing: 12) {
+                        PSkeletonLoader(preset: .listRow)
+                        PSkeletonLoader(preset: .card)
+                    }
+
+                    PDivider()
+
+                    // ── Empty State ──────────────────────────
+                    PreviewSectionHeader("EmptyStateView")
+                    EmptyStateView(
+                        icon: "magnifyingglass",
+                        title: "검색 결과가 없습니다",
+                        description: "다른 검색어로 시도해 보세요.",
+                        actionTitle: "다시 검색",
+                        action: {}
+                    )
+
+                    PDivider()
+
+                    // ── Modals & Overlays ────────────────────
+                    PreviewSectionHeader("Modals & Overlays")
+                    VStack(spacing: 10) {
+                        Button("ActionCheckModal 열기") { showModal = true }
+                            .buttonStyle(PreviewButtonStyle(color: .pAccentPrimary))
+                        Button("BottomSheet 열기") { showBottomSheet = true }
+                            .buttonStyle(PreviewButtonStyle(color: .pAccentSecondary))
+                        Button("ActionSheet 열기") { showActionSheet = true }
+                            .buttonStyle(PreviewButtonStyle(color: .pWarning))
+                        Button("Loading Overlay 토글") { showLoading = true
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { showLoading = false }
+                        }
+                            .buttonStyle(PreviewButtonStyle(color: .pSuccess))
+                    }
+
+                    Spacer().frame(height: 60)
                 }
-
-                // DangerButton
-                PreviewSectionHeader("DangerButton")
-                HStack(spacing: 10) {
-                    DangerButton(title: "회원 탈퇴", style: .outlined, action: {})
-                    DangerButton(title: "삭제", style: .filled, action: {})
-                }
-
-                // Dropdown
-                PreviewSectionHeader("PDropdownButton")
-                PDropdownButton(
-                    placeholder: "카테고리 선택",
-                    options: ["전체", "음악", "스포츠", "기술"],
-                    selectedOption: $selectedOption
-                )
-
-                // EmptyState
-                PreviewSectionHeader("EmptyStateView")
-                EmptyStateView(
-                    icon: "magnifyingglass",
-                    title: "검색 결과가 없습니다",
-                    description: "다른 검색어로 시도해 보세요.",
-                    actionTitle: "다시 검색",
-                    action: {}
-                )
-                .background(RoundedRectangle(cornerRadius: 16).fill(Color.pGlassFill))
-
-                // ActionCheckModal
-                PreviewSectionHeader("ActionCheckModal")
-                Button("모달 열기") { showModal = true }
-                    .buttonStyle(PreviewButtonStyle(color: .pAccentPrimary))
+                .padding()
+            }
+        }
+        .actionCheckModal(isPresented: $showModal, title: "정말 삭제하시겠습니까?", onConfirm: {})
+        .pBottomSheet(isPresented: $showBottomSheet) {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("Bottom Sheet")
+                    .font(.pTitle(20)).foregroundStyle(Color.pTextPrimary)
+                Text("여기에 콘텐츠가 들어갑니다.\n스와이프로 닫을 수 있습니다.")
+                    .font(.pBody(15)).foregroundStyle(Color.pTextSecondary)
+                CommonButton(title: "확인", style: .filled) { showBottomSheet = false }
             }
             .padding()
         }
-        .background(Color(red: 0.08, green: 0.08, blue: 0.15))
-        .actionCheckModal(isPresented: $showModal, title: "정말 삭제하시겠습니까?", onConfirm: {})
+        .pActionSheet(isPresented: $showActionSheet, title: "작업 선택", items: [
+            PActionSheetItem(title: "편집", icon: "pencil") {},
+            PActionSheetItem(title: "공유", icon: "square.and.arrow.up") {},
+            PActionSheetItem(title: "삭제", icon: "trash", role: .destructive) {},
+        ])
+        .pLoadingOverlay(isLoading: $showLoading, message: "처리 중...")
     }
 }
 

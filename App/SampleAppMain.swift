@@ -5,7 +5,11 @@ import PersonalColorDesignSystem
 struct PaletSampleApp: App {
     var body: some Scene {
         WindowGroup {
-            SampleAppView()
+            if let target = UserDefaults.standard.string(forKey: "SCREENSHOT_TARGET") {
+                ScreenshotHarness(target: target)
+            } else {
+                SampleAppView()
+            }
         }
     }
 }
