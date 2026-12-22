@@ -48,7 +48,7 @@ public struct PBadge: View {
         case .count(let n):
             Text(n > 99 ? "99+" : "\(n)")
                 .font(.system(size: 10, weight: .bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(theme.onAccent)
                 .padding(.horizontal, n > 9 ? PSpacing.xs : 0)
                 .frame(minWidth: 18, minHeight: 18)
                 .background(
@@ -60,7 +60,7 @@ public struct PBadge: View {
         case .label(let text):
             Text(text)
                 .font(.system(size: 10, weight: .bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(theme.onAccent)
                 .padding(.horizontal, PSpacing.xs)
                 .frame(height: 18)
                 .background(

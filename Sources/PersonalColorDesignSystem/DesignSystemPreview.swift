@@ -8,8 +8,8 @@ import SwiftUI
 
             PreviewSectionHeader("Accent")
             HStack(spacing: 12) {
-                ColorSwatch(color: .pAccentPrimary,   label: "pAccentPrimary\nsoft lavender")
-                ColorSwatch(color: .pAccentSecondary, label: "pAccentSecondary\nsoft pink")
+                ColorSwatch(color: .pAccentPrimary,   label: "pAccentPrimary\nmauve")
+                ColorSwatch(color: .pAccentSecondary, label: "pAccentSecondary\ndusty blue")
             }
 
             PreviewSectionHeader("Background")
@@ -39,7 +39,7 @@ import SwiftUI
             HStack(spacing: 12) {
                 ColorSwatch(color: .pSuccess,     label: "pSuccess\nsoft green")
                 ColorSwatch(color: .pWarning,     label: "pWarning\nwarm orange")
-                ColorSwatch(color: .pDestructive, label: "pDestructive\nsoft red-pink")
+                ColorSwatch(color: .pDestructive, label: "pDestructive\ndusty rose")
             }
 
             PreviewSectionHeader("Misc")

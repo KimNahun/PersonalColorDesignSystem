@@ -33,7 +33,7 @@ public struct PSegmentedControl: View {
                 } label: {
                     Text(option)
                         .font(selected == index ? .pBodyMedium(14) : .pBody(14))
-                        .foregroundStyle(selected == index ? .white : Color.pTextSecondary)
+                        .foregroundStyle(selected == index ? theme.onAccent : Color.pTextSecondary)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, PSpacing.sm)
                         .background {

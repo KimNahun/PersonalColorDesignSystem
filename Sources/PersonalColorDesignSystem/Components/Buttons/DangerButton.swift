@@ -16,6 +16,8 @@ public struct DangerButton: View {
     let style: Style
     let action: () -> Void
 
+    @Environment(\.pThemeColors) private var theme
+
     public init(
         title: String,
         style: Style = .outlined,
@@ -30,16 +32,16 @@ public struct DangerButton: View {
         Button(action: action) {
             Text(title)
                 .font(.pBodyMedium(15))
-                .foregroundStyle(style == .filled ? Color.white : Color.pDestructive)
+                .foregroundStyle(style == .filled ? theme.onAccent : theme.destructive)
                 .padding(.horizontal, 16)
                 .frame(height: 40)
                 .background(
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(style == .filled ? Color.pDestructive : Color.clear)
+                        .fill(style == .filled ? theme.destructive : Color.clear)
                         .overlay(
                             RoundedRectangle(cornerRadius: 10)
                                 .strokeBorder(
-                                    Color.pDestructive,
+                                    theme.destructive,
                                     lineWidth: style == .outlined ? 1 : 0
                                 )
                         )

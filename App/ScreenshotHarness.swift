@@ -146,8 +146,8 @@ private struct ColorsCapture: View {
             VStack(alignment: .leading, spacing: 12) {
                 SectionLabel("Accent")
                 HStack(spacing: 12) {
-                    Swatch(color: .pAccentPrimary, label: "pAccentPrimary\nlavender")
-                    Swatch(color: .pAccentSecondary, label: "pAccentSecondary\npink")
+                    Swatch(color: .pAccentPrimary, label: "pAccentPrimary\nmauve")
+                    Swatch(color: .pAccentSecondary, label: "pAccentSecondary\ndusty blue")
                 }
                 SectionLabel("Background")
                 HStack(spacing: 12) {
@@ -267,26 +267,50 @@ private struct GradientTextCapture: View {
 
 private struct ThemesCapture: View {
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                SectionLabel("Themes")
-                ForEach(PTheme.allCases) { theme in
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack(spacing: 8) {
-                            Image(systemName: theme.icon)
-                                .foregroundStyle(Color.pAccentPrimary)
-                            Text(theme.displayName)
-                                .font(.pBodyMedium(16))
-                                .foregroundStyle(Color.pTextPrimary)
-                        }
-                        PAccentGradient()
-                            .frame(height: 56)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                    }
+        VStack(alignment: .leading, spacing: 12) {
+            SectionLabel("Themes")
+            ForEach(PTheme.allCases) { theme in
+                ThemeRow(theme: theme)
                     .pTheme(theme)
-                }
             }
         }
+    }
+}
+
+/// 테마 하나를 그 테마 배경 위에 버튼·칩과 함께 보여 준다.
+private struct ThemeRow: View {
+    let theme: PTheme
+    @Environment(\.pThemeColors) private var colors
+    @State private var chipOn = true
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Image(systemName: theme.icon)
+                    .foregroundStyle(colors.accentPrimary)
+                Text(theme.displayName)
+                    .font(.pBodyMedium(16))
+                    .foregroundStyle(colors.textPrimary)
+                Spacer()
+                PAccentGradient()
+                    .frame(width: 96, height: 8)
+                    .clipShape(Capsule())
+            }
+            HStack(spacing: 8) {
+                CommonButton(title: "확인", style: .filled) { }
+                CommonButton(title: "취소", style: .outlined) { }
+                PChip("선택됨", icon: "checkmark", isSelected: $chipOn)
+                Spacer(minLength: 0)
+            }
+        }
+        .padding(14)
+        .background(
+            ZStack {
+                PGradientBackground()
+                RoundedRectangle(cornerRadius: 14).strokeBorder(colors.glassBorder, lineWidth: 0.5)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+        )
     }
 }
 

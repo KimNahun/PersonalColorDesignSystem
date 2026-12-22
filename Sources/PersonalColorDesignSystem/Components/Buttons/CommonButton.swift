@@ -52,7 +52,7 @@ public struct CommonButton: View {
 
     private var foregroundColor: Color {
         switch style {
-        case .filled:           return .white
+        case .filled:           return theme.onAccent
         case .outlined, .ghost: return theme.accentPrimary
         }
     }

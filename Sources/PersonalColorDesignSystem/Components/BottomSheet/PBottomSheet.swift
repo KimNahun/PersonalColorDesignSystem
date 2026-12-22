@@ -32,6 +32,8 @@ private struct PBottomSheetModifier<SheetContent: View>: ViewModifier {
     let showHandle: Bool
     let sheetContent: SheetContent
 
+    @Environment(\.pThemeColors) private var theme
+
     @State private var dragOffset: CGFloat = 0
     @State private var sheetHeight: CGFloat = 0
 
@@ -75,7 +77,7 @@ private struct PBottomSheetModifier<SheetContent: View>: ViewModifier {
         .frame(height: sheetFrameHeight, alignment: .top)
         .background(
             RoundedRectangle(cornerRadius: PRadius.xl)
-                .fill(Color(red: 0.1, green: 0.09, blue: 0.18))
+                .fill(theme.surface)
                 .overlay(
                     RoundedRectangle(cornerRadius: PRadius.xl)
                         .strokeBorder(Color.pGlassBorder, lineWidth: PBorder.hairline)

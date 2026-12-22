@@ -2,35 +2,52 @@ import UIKit
 
 // MARK: - UIKit Color Tokens
 // prefix `p` to avoid collision with other projects
+// 값은 Color+Tokens.swift(SwiftUI)와 같다.
 
 public extension UIColor {
 
-    // MARK: Accent
-    static let pAccentPrimary   = UIColor(red: 0.7,  green: 0.5,  blue: 1.0,  alpha: 1.0) // soft lavender
-    static let pAccentSecondary = UIColor(red: 1.0,  green: 0.6,  blue: 0.7,  alpha: 1.0) // soft pink
+    // MARK: Accent (여름: 모브 + 더스티 블루)
+    static let pAccentPrimary   = UIColor(hex: 0xB7A6CC)  // mauve
+    static let pAccentSecondary = UIColor(hex: 0xA3B7D4)  // dusty blue
+    /// 액센트로 채운 면 위의 글자·아이콘 색
+    static let pOnAccent        = UIColor(hex: 0x211B2B)
 
     // MARK: Background
-    static let pBackgroundTop    = UIColor(red: 0.08, green: 0.08, blue: 0.15, alpha: 1.0) // deep navy
-    static let pBackgroundMid    = UIColor(red: 0.15, green: 0.10, blue: 0.25, alpha: 1.0) // dark purple
-    static let pBackgroundBottom = UIColor(red: 0.10, green: 0.12, blue: 0.20, alpha: 1.0) // deep blue-purple
+    static let pBackgroundTop    = UIColor(hex: 0x18171E)
+    static let pBackgroundMid    = UIColor(hex: 0x1F1D28)
+    static let pBackgroundBottom = UIColor(hex: 0x1A1921)
+    /// 시트·모달처럼 배경 위로 올라온 면
+    static let pSurface          = UIColor(hex: 0x27252F)
 
     // MARK: Glass
-    static let pGlassFill     = UIColor.white.withAlphaComponent(0.08)
-    static let pGlassBorder   = UIColor.white.withAlphaComponent(0.15)
-    static let pGlassSelected = UIColor.white.withAlphaComponent(0.12)
+    static let pGlassFill     = UIColor.white.withAlphaComponent(0.06)
+    static let pGlassBorder   = UIColor.white.withAlphaComponent(0.10)
+    static let pGlassSelected = UIColor.white.withAlphaComponent(0.11)
 
     // MARK: Text
-    static let pTextPrimary   = UIColor.white
-    static let pTextSecondary = UIColor.white.withAlphaComponent(0.7)
-    static let pTextTertiary  = UIColor.white.withAlphaComponent(0.5)
+    static let pTextPrimary   = UIColor(hex: 0xECEEF1)
+    static let pTextSecondary = UIColor(hex: 0xECEEF1, alpha: 0.68)
+    static let pTextTertiary  = UIColor(hex: 0xECEEF1, alpha: 0.48)
 
     // MARK: Semantic
-    static let pSuccess     = UIColor(red: 0.5, green: 0.9, blue: 0.7,  alpha: 1.0) // soft green
-    static let pWarning     = UIColor(red: 1.0, green: 0.75, blue: 0.4, alpha: 1.0) // warm orange
-    static let pDestructive = UIColor(red: 1.0, green: 0.45, blue: 0.5, alpha: 1.0) // soft red-pink
+    static let pSuccess     = UIColor(hex: 0x93C4A8)  // sage
+    static let pWarning     = UIColor(hex: 0xDDB97E)  // sand
+    static let pDestructive = UIColor(hex: 0xDE8F8F)  // dusty rose
 
     // MARK: Misc
-    static let pShadow         = UIColor.black.withAlphaComponent(0.4)
-    static let pToastBackground = UIColor(white: 0.1, alpha: 0.95)
-    static let pTabBarBackground = UIColor(white: 0.08, alpha: 1.0)
+    static let pShadow           = UIColor.black.withAlphaComponent(0.35)
+    static let pToastBackground  = UIColor(hex: 0x23262C, alpha: 0.96)
+    static let pTabBarBackground = UIColor(hex: 0x14171C)
+}
+
+extension UIColor {
+    /// 0xRRGGBB 형식. 패키지 안에서만 쓴다.
+    convenience init(hex: UInt32, alpha: CGFloat = 1) {
+        self.init(
+            red:   CGFloat((hex >> 16) & 0xFF) / 255,
+            green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue:  CGFloat(hex & 0xFF) / 255,
+            alpha: alpha
+        )
+    }
 }

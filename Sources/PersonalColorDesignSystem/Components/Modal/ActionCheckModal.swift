@@ -43,16 +43,16 @@ public struct ActionCheckModal: View {
 
             HStack(spacing: 10) {
                 Button(cancelLabel) { onCancel() }
-                    .buttonStyle(ModalActionButtonStyle(isPrimary: false, accentColor: theme.accentPrimary))
+                    .buttonStyle(ModalActionButtonStyle(isPrimary: false, accentColor: theme.accentPrimary, onAccentColor: theme.onAccent))
 
                 Button(confirmLabel) { onConfirm() }
-                    .buttonStyle(ModalActionButtonStyle(isPrimary: true, accentColor: theme.accentPrimary))
+                    .buttonStyle(ModalActionButtonStyle(isPrimary: true, accentColor: theme.accentPrimary, onAccentColor: theme.onAccent))
             }
         }
         .padding(24)
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color(red: 0.15, green: 0.13, blue: 0.22).opacity(0.97))
+                .fill(theme.surface.opacity(0.98))
                 .overlay(
                     RoundedRectangle(cornerRadius: 20)
                         .strokeBorder(Color.pGlassBorder, lineWidth: 0.5)
@@ -68,11 +68,12 @@ public struct ActionCheckModal: View {
 private struct ModalActionButtonStyle: ButtonStyle {
     let isPrimary: Bool
     let accentColor: Color
+    let onAccentColor: Color
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.pBodyMedium(15))
-            .foregroundStyle(isPrimary ? Color.white : Color.pTextSecondary)
+            .foregroundStyle(isPrimary ? onAccentColor : Color.pTextSecondary)
             .frame(maxWidth: .infinity)
             .frame(height: 46)
             .background(

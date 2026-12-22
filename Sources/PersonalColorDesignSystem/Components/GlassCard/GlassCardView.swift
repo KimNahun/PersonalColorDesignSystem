@@ -20,7 +20,7 @@ open class GlassCardView: UIView {
     }
 
     private func setupView() {
-        backgroundColor = UIColor(red: 0.15, green: 0.13, blue: 0.22, alpha: 0.9)
+        backgroundColor = UIColor.pSurface.withAlphaComponent(0.9)
         updateAppearance()
     }
 

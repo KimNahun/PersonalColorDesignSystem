@@ -86,12 +86,12 @@ public struct PAvatar: View {
         case .initials(let text, _):
             Text(initialsFrom(text))
                 .font(.system(size: size.fontSize, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.pTextPrimary)
 
         case .icon(let name):
             Image(systemName: name)
                 .font(.system(size: size.fontSize, weight: .medium))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.pTextPrimary)
 
         case .url(let url):
             AsyncImage(url: url) { phase in
@@ -101,7 +101,7 @@ public struct PAvatar: View {
                 default:
                     Image(systemName: "person.fill")
                         .font(.system(size: size.fontSize))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(Color.pTextPrimary)
                 }
             }
 
@@ -112,7 +112,7 @@ public struct PAvatar: View {
 
     private var backgroundColor: Color {
         switch content {
-        case .initials(_, let bg): return bg ?? theme.accentPrimary.opacity(0.6)
+        case .initials(_, let bg): return bg ?? theme.accentPrimary.opacity(0.35)
         case .icon: return Color.pGlassFill
         case .url, .image: return Color.pGlassFill
         }

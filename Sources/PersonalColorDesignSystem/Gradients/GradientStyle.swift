@@ -15,7 +15,7 @@ public extension UIColor {
         return layer
     }
 
-    /// Accent gradient — lavender → pink
+    /// Accent gradient — mauve → dusty blue (UIKit은 여름 정적 토큰)
     static func pAccentGradient(frame: CGRect, direction: GradientDirection = .horizontal) -> CAGradientLayer {
         let layer = CAGradientLayer()
         layer.frame = frame

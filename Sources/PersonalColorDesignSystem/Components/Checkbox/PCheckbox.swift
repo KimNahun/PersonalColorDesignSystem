@@ -65,11 +65,11 @@ public struct PCheckbox: View {
             case .checked:
                 Image(systemName: "checkmark")
                     .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(theme.onAccent)
                     .transition(.scale.combined(with: .opacity))
             case .indeterminate:
                 Rectangle()
-                    .fill(.white)
+                    .fill(theme.onAccent)
                     .frame(width: 10, height: 2)
                     .clipShape(RoundedRectangle(cornerRadius: 1))
                     .transition(.scale.combined(with: .opacity))

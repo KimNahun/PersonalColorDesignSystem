@@ -47,11 +47,11 @@ public struct BottomPlacedButton: View {
         Button(action: action) {
             ZStack {
                 if isLoading {
-                    ProgressView().tint(.white)
+                    ProgressView().tint(isSecondary ? theme.accentPrimary : theme.onAccent)
                 } else {
                     Text(title)
                         .font(.pBodyMedium(16))
-                        .foregroundStyle(isSecondary ? theme.accentPrimary : Color.white)
+                        .foregroundStyle(textColor)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -60,6 +60,11 @@ public struct BottomPlacedButton: View {
         }
         .disabled(isLoading || isDisabled)
         .padding(.horizontal, 20)
+    }
+
+    private var textColor: Color {
+        if isDisabled { return theme.textTertiary }
+        return isSecondary ? theme.accentPrimary : theme.onAccent
     }
 
     @ViewBuilder
@@ -75,14 +80,9 @@ public struct BottomPlacedButton: View {
                         .strokeBorder(theme.glassBorder, lineWidth: 1)
                 )
         } else {
+            // 두 색 그라디언트 대신 단색: 넓은 면이 덜 번쩍이고 차분하다
             RoundedRectangle(cornerRadius: 14)
-                .fill(
-                    LinearGradient(
-                        colors: [theme.accentPrimary, theme.accentSecondary],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
+                .fill(theme.accentPrimary)
         }
     }
 }

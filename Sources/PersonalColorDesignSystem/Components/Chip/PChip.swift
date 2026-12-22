@@ -95,12 +95,12 @@ public struct PChip: View {
             if let icon {
                 Image(systemName: icon)
                     .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(selected ? .white : theme.accentPrimary)
+                    .foregroundStyle(selected ? theme.onAccent : theme.accentPrimary)
             }
 
             Text(title)
                 .font(.pCaption(13))
-                .foregroundStyle(selected ? .white : Color.pTextPrimary)
+                .foregroundStyle(selected ? theme.onAccent : Color.pTextPrimary)
 
             if variant == .removable {
                 Button {

@@ -62,7 +62,7 @@ struct ProfileScreen: View {
                                                     if selectedTheme == themeCase {
                                                         Image(systemName: "checkmark")
                                                             .font(.system(size: 14, weight: .bold))
-                                                            .foregroundStyle(.white)
+                                                            .foregroundStyle(themeCase.colors.onAccent)
                                                     }
                                                 }
                                                 Text(themeCase.displayName)
@@ -162,7 +162,7 @@ private struct ProfileCard: View {
                         .frame(width: 64, height: 64)
                     Text("나")
                         .font(.pTitle(22))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(theme.onAccent)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
